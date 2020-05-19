@@ -1,19 +1,23 @@
+# Contents
+
+Topic/Method listed alphabetically starting with item 3
+
 1.  [Importing](#importing)
 2.  [Constructor](#constructor)
 3.  [ascending](#asending)
 4.  [consistentRead](#consistentread)
 5.  [descending](#descending)
-6.  [expressionAttributeValues](#expressionAttributeValues)
 7.  [expressionAttributeNames](#expressionAttributeNames)
+6.  [expressionAttributeValues](#expressionAttributeValues)
 8.  [extract](#extract)
+6.  [filter](#filter)
 9.  [filterExpression](#filterExpression)
 10. [limit](#limit)
 11. [projectionExpression](#projectionExpression)
-12. [usingIndex](#usingIndex)
 13. [returnConsumedCapacity](#returnConsumedCapacity)
 14. [select](#select)
 15. [startKey](#startKey)
-16. [filter](#filter)
+12. [usingIndex](#usingIndex)
 17. [where](#where)
 
 ## Importing 
