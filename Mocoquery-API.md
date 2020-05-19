@@ -23,12 +23,14 @@ Topic/Method listed alphabetically starting with item 3
 
 ## Overview
 
-Each Method adds information to an internal state that is managed for you. There is no way to remove. Only to start over an add. If you call conflicting methods, there are no errors, it is a simple last method called wins.
+Each method adds information to an internal state that is managed for the user, until the time of `.extract()`. Most methods only add to the state; there is no way to remove specific change set, but you can clear out and start over. 
 
-This is usually poor design decision, however the goal of this is to add visual guiderails to the query anyway on how you might build a out a query.
+If you call conflicting methods, there are no errors, it is a simple last method called wins.
 
-you can stack filters (or predicates). To do so, the syntax permits you to omit the linking word.
-However, to add a second clause, you would need to include your link type for that new new clause/predicate. Or else it will start over assuming the second one is intending to overwrite the first.
+This is usually poor design decision, however the goal of this project is simplicity, and to add visual guide rails to the query to make invalid queries impossible.
+
+You can stack filters (or predicates), and the syntax permits you to omit the linking word to get started, but as you will see later 'getting started' is akin to forget what ever was there before we are starting anew.
+Regarding filter and where clauses, to add a second clause, you would include a link type for that new clause/predicate. Again, failing to do so has it start over assuming the second one is intends to overwrite the first.
 
 A typical query might look like this.
 
@@ -44,18 +46,19 @@ const queryParam = mocoQuery('myTable')
 const d = new Dynamo({credentials})
 const queryResultsPromise = d.query(queryParam).promise()
 ```
+
 Each method organizes changes to the internal state so that if you break the chained methods at any point, you still have valid, albeit different, queryParam ready to go into a `dynamo.query()` call
 
-Somethings worth calling out.
+Some things worth calling out.
 
-- Always call extract() to get the "internal data" out so you can use it
-- once you call extract you can not chain any more changes, but you can use it as a starting point for a another moocQuery. _See [Advanced Usages](#AdvancedUsage)_
-- Where and Filter do nearly the same thing. But they do so in vastly differenty ways.
+- Always call `extract()` to get the "internal data" out so you can use it
+- Once you call extract you can not chain any more changes, but you can use it as a starting point for a another moocQuery. _See [Advanced Usages](#AdvancedUsage)_
+- `Where` and `Filter` do nearly the same thing. But they do so in vastly different ways.
 - When possible prefer `.where()` since it is much faster. 
-- The difference is that `.where()` knows how the entries in the table are organized, and it can go right to the data you need - then pull just the entries needed - but it can only do that for the Attributes that define your table.
-- Filter on the other hand does not care about your table structure it is a simple pass or dont pass the filter. But it has to look at much more data to give results - in a worst case, all the data in the table.
-- You can and should use them together. Where Query gets you close, and then filter gets you all the way.
-- WARNING: since MocoQuery does not make Errors - it does not help you remember which Attributes should be in the `.filter()` vs the `.where()` methods
+- `.where()` leverages how the entries in the table are organized, and it can go right to a starting point of the data you ask for - and only pull the entries needed - but it can only do that for the Attributes that define your table.
+- Filter on the other hand does not care about your table structure it is a simple `pass` or `eject` filter. But it has to look at much more data to give results - in a worst case, all the data in the table.
+- You can and should use `.where()` and `.filter()` together. a `.where()` query gets you close, and then `.filter()` gets you all the way.
+- **WARNING:** since MocoQuery does not retrn Errors - mocoQuery users must remember which Attributes go in the `.filter()` vs the `.where()` methods. Luckily, once a Table is setup, it's usually pretty easy to remember.
 
 ## Importing 
 
