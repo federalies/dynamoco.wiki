@@ -55,8 +55,8 @@ Somethings worth calling out.
 ```js
 // after 
 // npm i dynamoco -S
-import { mocoQuery } from 'dynamoco' // ES Modules
-const {mocoQuery} = require('dynamoco')  // CJS
+import { mocoQuery } from 'dynamoco'      // ES Modules
+const { mocoQuery } = require('dynamoco') // CJS
 ```
 
 ## Constructor
@@ -65,7 +65,7 @@ const {mocoQuery} = require('dynamoco')  // CJS
 - returns a `mocoQuery` object with methods to change the resulting queryParam 
 - it will remember the table to query
 
-#### Exmaple
+####cExample
 
 ```js
 const moco = mocoQuery('myTable')
@@ -77,7 +77,7 @@ const moco = mocoQuery('myTable')
 - returns a `mocoQuery` object with internal state changed to give results in ascending order based on a Range Key
 - Everything is chainable
 
-#### Exmaple
+#### Example
 
 ```js
 const moco1 = mocoQuery('myTable')
@@ -92,7 +92,7 @@ const moco3 = mocoQuery('myTable').ascending()
 - returns a `mocoQuery` object with internal state changed
 - Everything is chainable
 
-#### Exmaple
+#### Example
 
 ```js
 const moco1 = mocoQuery('myTable')
@@ -107,7 +107,7 @@ const moco3 = mocoQuery('myTable').consistentRead(false)
 - returns a `mocoQuery` object with internal state changed
 - Everything is chainable
 
-#### Exmaple
+#### Example
 
 ```js
 const moco1 = mocoQuery('myTable')
@@ -127,7 +127,7 @@ const moco3 = mocoQuery('myTable').select('*').consistentRead(false).descending(
 - returns a `mocoQuery` object with internal state changed
 - Still chainable
 
-#### Exmaple
+#### Example
 
 ```js
 const moco1 = mocoQuery('myTable')
