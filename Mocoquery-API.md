@@ -302,14 +302,20 @@ const moco = mocoQuery('MyTable').select()
 
 ## startKey
 
-`mocoQuery.startKey()`
+`mocoQuery.startKey: (lastKeyEvaluated:Key) => mocoQuery`
+- Say you choose to limit some potentially giant response, you limit it to 100, the response will include a key of  `LastKeyEvaluated` and that is a Key that you can plugin here to page through results.
 - returns a `mocoQuery` obj with internal state ready to be extracted
-- Chain All the thangs
+- A chain of monads is never broken, unless of course you fold or extract.
 
 #### Example
 
 ```js
-const moco = mocoQuery('MyTable').startKey()
+const qparam = mocoQuery('MyTable')
+                        .limit(100)
+                        .filterExpression('someCrazyAttr <= :val')
+const resPage1 = await db.query(qparam.extract())
+const resPage2 = await db.query(qparam.startKey(resPage1.LastKeyEvaluated).extract())
+const resPage2 = await db.query(qparam.startKey(resPage2.LastKeyEvaluated).extract())
 ```
 
 ## where
