@@ -1,5 +1,5 @@
 - [Install](https://github.com/federalies/dynamoco/wiki/Install)
 - [Normal Usage](https://github.com/federalies/dynamoco/wiki/Normal-Usage)
 - [Documentation](https://github.com/federalies/dynamoco/wiki/Documentation)
-  - dynamoco
-  - mocoquery
+  - [dynamoco](https://github.com/federalies/dynamoco/wiki/Dynamoco-API)
+  - [mocoquery](https://github.com/federalies/dynamoco/wiki/Mocoquery-API)
