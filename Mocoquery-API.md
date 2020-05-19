@@ -30,25 +30,32 @@ This is usually poor design decision, however the goal of this is to add visual 
 you can stack filters (or predicates). To do so, the syntax permits you to omit the linking word.
 However, to add a second clause, you would need to include your link type for that new new clause/predicate. Or else it will start over assuming the second one is intending to overwrite the first.
 
-A Typical Query might look like this
+A typical query might look like this.
 
 ```js
 const queryParam = mocoQuery('myTable')
                              .select('*')
-                             .limit(1000)
                              .where(['Year', 'BETWEEN', [1999,2019]])
                              .where(['AND',['Author', 'begins_with','Eric'])
                              .filter(['Stars', '>=', 4])
                              .filter(['AND',['Comments', '>',0])
+                             .limit(1000)
                              .extract()
+const d = new Dynamo({credentials})
+const queryResultsPromise = d.query(queryParam).promise()
 ```
 Each method organizes changes to the internal state so that if you break the chained methods at any point, you still have valid, albeit different, queryParam ready to go into a `dynamo.query()` call
 
 Somethings worth calling out.
 
 - Always call extract() to get the "internal data" out so you can use it
-- once you call extract you can not chain any more changes, but you can use it as a starting point for a another moocQuery. _See Advanced Usages_
-
+- once you call extract you can not chain any more changes, but you can use it as a starting point for a another moocQuery. _See [Advanced Usages](#AdvancedUsage)_
+- Where and Filter do nearly the same thing. But they do so in vastly differenty ways.
+- When possible prefer `.where()` since it is much faster. 
+- The difference is that `.where()` knows how the entries in the table are organized, and it can go right to the data you need - then pull just the entries needed - but it can only do that for the Attributes that define your table.
+- Filter on the other hand does not care about your table structure it is a simple pass or dont pass the filter. But it has to look at much more data to give results - in a worst case, all the data in the table.
+- You can and should use them together. Where Query gets you close, and then filter gets you all the way.
+- WARNING: since MocoQuery does not make Errors - it does not help you remember which Attributes should be in the `.filter()` vs the `.where()` methods
 
 ## Importing 
 
@@ -65,7 +72,7 @@ const { mocoQuery } = require('dynamoco') // CJS
 - returns a `mocoQuery` object with methods to change the resulting queryParam 
 - it will remember the table to query
 
-####cExample
+#### Example
 
 ```js
 const moco = mocoQuery('myTable')
@@ -140,46 +147,73 @@ const moco3 = mocoQuery('myTable').expressionAttributeValues({placeholder1: 1000
 
 `mocoQuery.expressionAttributeNames: (input: {[key: string]: string }) => mocoQuery`
 
-- When you are filtering out data via KeySchema/Index/ or with the post-filtering, a string expression is submitted to Dyanmo behind the scenes, but there are a plethora of reserved words. So if you have a data field called 'Year', 'Date', 'Url', 'Uuid' etc, you will need to remember to substitue the reserved word for a placeholder string and put the Attrinute name in the ExpressionAttrinbuteNames dict.
-- Lucky for you this behavior is automatic if you just use the regular filter and where methods.
+- When you are filtering out data via KeySchema/Index/ or with the post-filtering, a string expression is submitted to Dyanmo behind the scenes, but there are a plethora of reserved words (573 exactly). So if you have a data field called 'Year', 'Date', 'Url', 'Uuid' etc, you will need to remember to substitue the reserved word for a placeholder string and put the Attrinute name in the ExpressionAttrinbuteNames dict.
+- Lucky for you this behaviour is automatic if you just use the regular filter and where methods.
 - Not usually called directly
-- input a normal JS 
+- input a normal JS object string mapping to string {string : string}
+- the key for the values should be prefixed with a `#` for a name placeholder
 - returns a `mocoQuery` obj with internal state thsat has updated
 - Still a Monad. If that does not mean anything to you. Don't worry, just keep chaining more methods.
 
 #### Example
 
 ```js
-const moco = mocoQuery('MyTable').expressionAttributeNames()
+const moco = mocoQuery('MyTable').expressionAttributeNames({'#Dt:'Date'})
 ```
 
 ## extract
 
-`mocoQuery.extract()`
-- returns a `mocoQuery` obj with internal state thsat has updated
-- Chain All the thangs
+`mocoQuery.extract() => QueryRequestInputObject`
+- DOES NOT return a `mocoQuery` obj 
+- returns an object ready to plop into the `.query()` method
+- CUT THOSE CHAINS LOOSE - you are free!
 
 #### Example
 
 ```js
-const moco = mocoQuery('MyTable').extract()
+const queryParam = mocoQuery('myTable')
+                             .select('*')
+                             .where(['Year', 'BETWEEN', [1999,2019]])
+                             .where(['AND',['Author', 'begins_with','Eric'])
+                             .filter(['Stars', '>=', 4])
+                             .filter(['AND',['Comments', '>',0])
+                             .limit(1000)
+                             .extract()
 ```
 
 ## filterExpression
 
-`mocoQuery.filterExpression()`
-- returns a `mocoQuery` obj with internal state thsat has updated
-- Chain All the thangs
+`mocoQuery.filterExpression: (filterExpr: string) => mocoQuery`
+
+- This is a DIY method, by calling this method the user is opting out of guardrails.
+- Input a string
+- Recommended For Advanced Usage
+- This method will clear out any state replacing it with what ever you give the method.
+- Returns a `mocoQuery` obj where the string input is added to any existing internal state (with a space first)
+- Still in the Chain Gang
 
 #### Example
 
 ```js
-const moco = mocoQuery('MyTable').filterExpression()
+const moco = mocoQuery('MyTable').filterExpression('MyAttribute > :attr AND OtherAttr <= :other')
 ```
 
 ## filter
 
-`mocoQuery.filter()`
+- `mocoQuery.filter: ( input: string ) => mocoQuery`
+- `mocoQuery.filter: ( input: [Attr:string, oper:string, Val:js | [loVal:js,hiVal:js] as MocoPredicateClause ] ) => mocoQuery`
+- `mocoQuery.filter: ( ['AND' | 'OR', MocoPredicateClause] ) => mocoQuery`
+
+This is the heart of getting some data back quickly. 
+If you can filter your data to just a set of keys that are close to what you want, then you can use filter to whittle it down to the exact match.
+
+Filter works on you Tables Keys that are setup when you create the table.
+You have to create a table with a PK (partition key - not Primary Key in case you were thinking that - explanation to follow), just think of a regular JS object - it has a key for every value.
+
+You can optionally create a table with a PK + SK or Sort Key. When you are creating the table these are often called the HASH key(PK) and RANGE key (SK).
+
+You can filter on just the hash, leaving off the range, and then use filter to whittle it down.
+
 - returns a `mocoQuery` obj with internal state thsat has updated
 - Chain All the thangs
 
