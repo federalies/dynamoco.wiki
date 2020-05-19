@@ -139,9 +139,13 @@ const moco3 = mocoQuery('myTable').expressionAttributeValues({placeholder1: 1000
 ## expressionAttributeNames
 
 `mocoQuery.expressionAttributeNames: (input: {[key: string]: string }) => mocoQuery`
+
+- When you are filtering out data via KeySchema/Index/ or with the post-filtering, a string expression is submitted to Dyanmo behind the scenes, but there are a plethora of reserved words. So if you have a data field called 'Year', 'Date', 'Url', 'Uuid' etc, you will need to remember to substitue the reserved word for a placeholder string and put the Attrinute name in the ExpressionAttrinbuteNames dict.
+- Lucky for you this behavior is automatic if you just use the regular filter and where methods.
+- Not usually called directly
 - input a normal JS 
 - returns a `mocoQuery` obj with internal state thsat has updated
-- Chain All the thangs
+- Still a Monad. If that does not mean anything to you. Don't worry, just keep chaining more methods.
 
 #### Example
 
