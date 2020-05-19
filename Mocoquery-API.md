@@ -1,13 +1,20 @@
-1. [Importing]
-2. [Constructor]
-3. [ascending]
-4. [consistentRead]
-5. [descending]
-5. [descending]
-5. [descending]
-5. [descending]
-
-
+1.  [Importing](#importing)
+2.  [Constructor](#constructor)
+3.  [ascending](#asending)
+4.  [consistentRead](#consistentread)
+5.  [descending](#descending)
+6.  [expressionAttributeValues](#expressionAttributeValues)
+7.  [expressionAttributeNames](#expressionAttributeNames)
+8.  [extract](#extract)
+9.  [filterExpression](#filterExpression)
+10. [limit](#limit)
+11. [projectionExpression](#projectionExpression)
+12. [usingIndex](#usingIndex)
+13. [returnConsumedCapacity](#returnConsumedCapacity)
+14. [select](#select)
+15. [startKey](#startKey)
+16. [filter](#filter)
+17. [where](#where)
 
 ## Importing 
 
@@ -30,7 +37,7 @@ const {mocoQuery} = require('dynamoco')  // CJS
 const moco = mocoQuery('myTable')
 ```
 
-## Ascending
+## ascending
 
 `mocoQuery.ascending()` 
 - returns a `mocoQuery` object with internal state changed to give results in ascending order based on a Range Key
@@ -43,10 +50,50 @@ const moco1 = mocoQuery('myTable')
 const moco2 = moco1.ascending()
 //or 
 const moco3 = mocoQuery('myTable').ascending()
-
-
 ```
 
+## consistentRead
 
+`mocoQuery.consistentRead()` 
+- returns a `mocoQuery` object with internal state changed
+- Everything is chainable
 
+#### Exmaple
+
+```js
+const moco1 = mocoQuery('myTable')
+const moco2 = moco1.consistentRead()
+//or 
+const moco3 = mocoQuery('myTable').consistentRead()
+```
+
+## descending
+
+`mocoQuery.consistentRead()` 
+- returns a `mocoQuery` object with internal state changed
+- Everything is chainable
+
+#### Exmaple
+
+```js
+const moco1 = mocoQuery('myTable')
+const moco2 = moco1.descending()
+//or 
+const moco3 = mocoQuery('myTable').descending()
+```
+
+## expressionAttributeValues
+
+`mocoQuery.expressionAttributeValues()` 
+- returns a `mocoQuery` object with internal state changed
+- Everything is chainable
+
+#### Exmaple
+
+```js
+const moco1 = mocoQuery('myTable')
+const moco2 = moco1.expressionAttributeValues()
+//or 
+const moco3 = mocoQuery('myTable').expressionAttributeValues()
+```
 
