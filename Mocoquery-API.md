@@ -119,9 +119,13 @@ const moco3 = mocoQuery('myTable').select('*').consistentRead(false).descending(
 ## expressionAttributeValues
 
 `mocoQuery.expressionAttributeValues: (input: {[Attribute: string]: validJsDynamoTypes}) => mocoQuery` 
-- input is a normal JS object - 
+
+- When you use a `.filter()` or `.where()` methods, you indirectly fill out the the expressionAttributeValues - which holds a dictionary of `{[placeholder : string] : {'type': value}}` for example `{':attr1':{'S':'myStringFilterValue'}}`
+- since a few methods ( liek the `.where()` method) allow you to "take off the training wheels", this methof allows you coordinate needed changes in a continued DIY manner.
+- this method is not usually called unless you chose to take off the guide rails.
+- input is a normal JS object - the method handles all the type annotations for you based on the input - key:value. where the key is left alone and the value type drives a type prefix.
 - returns a `mocoQuery` object with internal state changed
-- Everything is chainable
+- Still chainable
 
 #### Exmaple
 
@@ -134,7 +138,8 @@ const moco3 = mocoQuery('myTable').expressionAttributeValues({placeholder1: 1000
 
 ## expressionAttributeNames
 
-`mocoQuery.expressionAttributeNames()`
+`mocoQuery.expressionAttributeNames: (input: {[key: string]: string }) => mocoQuery`
+- input a normal JS 
 - returns a `mocoQuery` obj with internal state thsat has updated
 - Chain All the thangs
 
