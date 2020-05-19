@@ -1,4 +1,4 @@
-- Install
+- [Install](https://github.com/federalies/dynamoco/wiki/Install)
 - Normal Usage
 - Documentation
   - dynamoco
