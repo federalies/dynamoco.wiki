@@ -12,5 +12,5 @@
 ## Module: Mocoquery 
 
 - Guide
-- Dynamoco's small but useful goal
+- MocoQuery's small but useful goal
 - API Reference
