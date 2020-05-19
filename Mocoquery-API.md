@@ -97,3 +97,135 @@ const moco2 = moco1.expressionAttributeValues()
 const moco3 = mocoQuery('myTable').expressionAttributeValues()
 ```
 
+## expressionAttributeNames
+
+`mocoQuery.expressionAttributeNames()`
+- returns a `mocoQuery` obj with internal state thsat has updated
+- Chain All the thangs
+
+#### Example
+
+```js
+const moco = mocoQuery('MyTable').expressionAttributeNames()
+```
+
+## extract
+
+`mocoQuery.extract()`
+- returns a `mocoQuery` obj with internal state thsat has updated
+- Chain All the thangs
+
+#### Example
+
+```js
+const moco = mocoQuery('MyTable').extract()
+```
+
+## filterExpression
+
+`mocoQuery.filterExpression()`
+- returns a `mocoQuery` obj with internal state thsat has updated
+- Chain All the thangs
+
+#### Example
+
+```js
+const moco = mocoQuery('MyTable').filterExpression()
+```
+
+## filter
+
+`mocoQuery.filter()`
+- returns a `mocoQuery` obj with internal state thsat has updated
+- Chain All the thangs
+
+#### Example
+
+```js
+const moco = mocoQuery('MyTable').filter()
+```
+
+## limit
+
+`mocoQuery.limit()`
+- returns a `mocoQuery` obj with internal state thsat has updated
+- Chain All the thangs
+
+#### Example
+
+```js
+const moco = mocoQuery('MyTable').limit()
+```
+
+## projectionExpression
+
+`mocoQuery.projectionExpression()`
+- returns a `mocoQuery` obj with internal state thsat has updated
+- Chain All the thangs
+
+#### Example
+
+```js
+const moco = mocoQuery('MyTable').projectionExpression()
+```
+
+## usingIndex
+
+`mocoQuery.usingIndex()`
+- returns a `mocoQuery` obj with internal state thsat has updated
+- Chain All the thangs
+
+#### Example
+
+```js
+const moco = mocoQuery('MyTable').usingIndex()
+```
+
+## returnConsumedCapacity
+
+`mocoQuery.returnConsumedCapacity()`
+- returns a `mocoQuery` obj with internal state thsat has updated
+- Chain All the thangs
+
+#### Example
+
+```js
+const moco = mocoQuery('MyTable').returnConsumedCapacity()
+```
+
+## select
+
+`mocoQuery.select()`
+- returns a `mocoQuery` obj with internal state thsat has updated
+- Chain All the thangs
+
+#### Example
+
+```js
+const moco = mocoQuery('MyTable').select()
+```
+
+## startKey
+
+`mocoQuery.startKey()`
+- returns a `mocoQuery` obj with internal state thsat has updated
+- Chain All the thangs
+
+#### Example
+
+```js
+const moco = mocoQuery('MyTable').startKey()
+```
+
+## where
+
+`mocoQuery.where()`
+- returns a `mocoQuery` obj with internal state thsat has updated
+- Chain All the thangs
+
+#### Example
+
+```js
+const moco = mocoQuery('MyTable').where()
+```
+
