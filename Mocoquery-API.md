@@ -58,7 +58,7 @@ const moco3 = mocoQuery('myTable').ascending()
 
 ## consistentRead
 
-`mocoQuery.consistentRead()` 
+`mocoQuery.consistentRead: (useConsistent:boolean) => mocoQuery` 
 - returns a `mocoQuery` object with internal state changed
 - Everything is chainable
 
@@ -66,9 +66,9 @@ const moco3 = mocoQuery('myTable').ascending()
 
 ```js
 const moco1 = mocoQuery('myTable')
-const moco2 = moco1.consistentRead()
+const moco2 = moco1.consistentRead(true)
 //or 
-const moco3 = mocoQuery('myTable').consistentRead()
+const moco3 = mocoQuery('myTable').consistentRead(false)
 ```
 
 ## descending
@@ -82,8 +82,8 @@ const moco3 = mocoQuery('myTable').consistentRead()
 ```js
 const moco1 = mocoQuery('myTable')
 const moco2 = moco1.descending()
-//or 
-const moco3 = mocoQuery('myTable').descending()
+//or for example:
+const moco3 = mocoQuery('myTable').select('*').consistentRead(false).descending()
 ```
 
 ## expressionAttributeValues
@@ -233,3 +233,19 @@ const moco = mocoQuery('MyTable').startKey()
 const moco = mocoQuery('MyTable').where()
 ```
 
+
+
+ascending: ()=>mocoQuery
+    descending: ()=>mocoQuery
+    consistentRead: (useConsistent:boolean)=>mocoQuery
+    expressionAttributeValues: (input: validJs2DynamoDict)=>mocoQuery
+    expressionAttributeNames: (input: {[key: string]: string })=>mocoQuery
+    limit: (n:number)=>mocoQuery
+    projectionExpression: (projectionExpr: string[])=>mocoQuery
+    usingIndex: (index:string)=>mocoQuery
+    returnConsumedCapacity: (input?: 'INDEXES' | 'TOTAL' | 'NONE')=>mocoQuery
+    select: (input:'*'| 'COUNT'|  'ALL_PROJECTED_ATTRIBUTES' | string[] )=>mocoQuery
+    startKey: (lastKeyEvaluated:Key)=>mocoQuery
+    filterExpression: (filterExpr: string)=>mocoQuery
+    filter: (_input: string | MocoPredicateClause  | ['AND' | 'OR', MocoPredicateClause] )=>mocoQuery
+    where: (_input: string | MocoPredicateClause  | ['AND' | 'OR', MocoPredicateClause] )=>mocoQuery
