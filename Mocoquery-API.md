@@ -22,17 +22,19 @@ Topic/Method listed alphabetically starting with item 3
 
 
 ## Overview
+mocoQuery is a funciton that first takes a string for a table name, and then it returns new mocoQuery objects that allows users to chain together multiple method calls - in a fluent style API expression. Each method called, adds information to an internal state that is managed for the user, until the time of `.extract()`. Most methods only add to the state; there is no way to remove specific change set, however you can clear out state and start over. 
 
-Each method adds information to an internal state that is managed for the user, until the time of `.extract()`. Most methods only add to the state; there is no way to remove specific change set, but you can clear out and start over. 
+The goal is to guide the calls of the user to compose an easy and always valid `QueryRequestInput` object. The user can hopefully manage it more easily method by method, key by key, as opposed to composing a JSON object that has plenty of invalid states.
 
-If you call conflicting methods, there are no errors, it is a simple last method called wins.
+As an example of invalid state, users can query Dynamo DB, return keys in ascending or descending order. And hopefully, obviously, not both at the same time. This example leads us to some principles of how mocoQuery works.
 
-This is usually poor design decision, however the goal of this project is simplicity, and to add visual guide rails to the query to make invalid queries impossible.
+If you call conflicting methods, there are no errors, it is a simple last method called wins. And as a rule, `mocoQuery` attempts to always add in new information to the internal state. However, there are some methods that just assume you know what you are doing, but also find some part or aspect of `mocoQuery` useful. As another rule of thumb of the method name is long, (corresponding to some direct `DynamoQueryRequestInput` key)
 
-You can stack filters (or predicates), and the syntax permits you to omit the linking word to get started, but as you will see later 'getting started' is akin to forget what ever was there before we are starting anew.
-Regarding filter and where clauses, to add a second clause, you would include a link type for that new clause/predicate. Again, failing to do so has it start over assuming the second one is intends to overwrite the first.
+`mocoQuery` does not return Error, but just incorporates new information as its given - where there is a last method wins philosophy. This can often be a design decision, however the goal of this project is simplicity, and to add visual guide rails to the query to make invalid queries impossible.
 
-A typical query might look like this.
+You can stack filters (or predicates), and the syntax permits you to omit the linking word in order to get started, but as you will see later 'getting started' is akin to forgeting whatever was already in the internal state, in order to start anew. Regarding filter and where clauses, to add a second clause, you would include a link type for that new clause/predicate, and follow the similiar pattern. Again for `.filter()` & `.where()`, failing to give a linking word assumes you want to overwrite any prior data.
+
+As an example, a typical query might look like this:
 
 ```js
 const queryParam = mocoQuery('myTable')
