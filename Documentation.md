@@ -9,41 +9,41 @@
 
 ## Module: Dynamoco 
 
-- [Guide](#mocoGuide)
-- [Dynamoco's small but useful goal](#mocoGoals)
-- [API Reference](#mocoAPI)
+- [Guide](#guide)
+- [Dynamoco's small but useful goal](#goals)
+- [API Reference](#api-ref)
 
 ### Guide
-
-<div id='mocoGuide'> </div>
 
 
 ### Goals
 
-<div id='mocoGoals'> </div>
-
 
 ### API Ref
 
-<div id='mocoAPI' </div>
-
-See the detailed page on for [API Documentation](/APIDocs)
+See the detailed page on for [API Documentation](https://github.com/federalies/dynamoco/wiki/Dynamoco-API)
 
 ## Module: Mocoquery 
 
-- [Guide](#queryGuide)
-- [MocoQuery's small but useful goal](#queryGoals)
-- [API Reference](#queryAPI)
+- [Guide](#guide-1)
+- [MocoQuery's small but useful goal](#goals-1)
+- [API Reference](#api-ref-1)
 
 ### Guide
 
-<div id='queryGuide'> </div>
+If you study the `Query Request Input Parameter` for the standard sdk, there are many things you can configure and sometimes they are in conflict, or have to have multiple coordinated changes at once.
+
+The best example of this is a key condition expression.
+
+`mocoQuery` also does not intend to support all of the legacy attributes for scanning, and querying. Just the current expression statements.
 
 ### Goals
 
-<div id='queryGoals'> </div>
+In the spirit of a delightful [talk by Richard Feldman about making impossible cases impossible](https://www.youtube.com/watch?v=IcgmSRJHu_8) - we are trying to make the necessary state changes based on inputs from a user.
+
+- Do not make invalid queryParams
+- Expose some types of changes to the state that use user can do via method calls.
 
 ### API Ref
 
-<div id='queryAPI'> </div>
-See the detailed page on for [API Documentation](/APIDocs)
+See the detailed page on for [API Documentation](https://github.com/federalies/dynamoco/wiki/Mocoquery-API)
