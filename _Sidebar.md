@@ -1,5 +1,5 @@
-- Custom Side Bar
-- Custom Side Bar
-- Custom Side Bar
-- Custom Side Bar
-- Custom Side Bar
+- Install
+- Normal Usage
+- Documentation
+  - dynamoco
+  - mocoquery
