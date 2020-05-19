@@ -20,6 +20,36 @@ Topic/Method listed alphabetically starting with item 3
 12. [usingIndex](#usingIndex)
 17. [where](#where)
 
+
+## Overview
+
+Each Method adds information to an internal state that is managed for you. There is no way to remove. Only to start over an add. If you call conflicting methods, there are no errors, it is a simple last method called wins.
+
+This is usually poor design decision, however the goal of this is to add visual guiderails to the query anyway on how you might build a out a query.
+
+you can stack filters (or predicates). To do so, the syntax permits you to omit the linking word.
+However, to add a second clause, you would need to include your link type for that new new clause/predicate. Or else it will start over assuming the second one is intending to overwrite the first.
+
+A Typical Query might look like this
+
+```js
+const queryParam = mocoQuery('myTable')
+                             .select('*')
+                             .limit(1000)
+                             .where(['Year', 'BETWEEN', [1999,2019]])
+                             .where(['AND',['Author', 'begins_with','Eric'])
+                             .filter(['Stars', '>=', 4])
+                             .filter(['AND',['Comments', '>',0])
+                             .extract()
+```
+Each method organizes changes to the internal state so that if you break the chained methods at any point, you still have valid, albeit different, queryParam ready to go into a `dynamo.query()` call
+
+Somethings worth calling out.
+
+- Always call extract() to get the "internal data" out so you can use it
+- once you call extract you can not chain any more changes, but you can use it as a starting point for a another moocQuery. _See Advanced Usages_
+
+
 ## Importing 
 
 ```js
@@ -88,7 +118,8 @@ const moco3 = mocoQuery('myTable').select('*').consistentRead(false).descending(
 
 ## expressionAttributeValues
 
-`mocoQuery.expressionAttributeValues()` 
+`mocoQuery.expressionAttributeValues: (input: {[Attribute: string]: validJsDynamoTypes}) => mocoQuery` 
+- input is a normal JS object - 
 - returns a `mocoQuery` object with internal state changed
 - Everything is chainable
 
@@ -96,9 +127,9 @@ const moco3 = mocoQuery('myTable').select('*').consistentRead(false).descending(
 
 ```js
 const moco1 = mocoQuery('myTable')
-const moco2 = moco1.expressionAttributeValues()
+const moco2 = moco1.expressionAttributeValues({myValueToBeRefd: 'The Incredible String'})
 //or 
-const moco3 = mocoQuery('myTable').expressionAttributeValues()
+const moco3 = mocoQuery('myTable').expressionAttributeValues({placeholder1: 1000.0})
 ```
 
 ## expressionAttributeNames
