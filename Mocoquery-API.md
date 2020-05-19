@@ -152,7 +152,7 @@ const moco3 = mocoQuery('myTable').expressionAttributeValues({placeholder1: 1000
 - Not usually called directly
 - input a normal JS object string mapping to string {string : string}
 - the key for the values should be prefixed with a `#` for a name placeholder
-- returns a `mocoQuery` obj with internal state thsat has updated
+- returns a `mocoQuery` obj with internal state ready to be extracted
 - Still a Monad. If that does not mean anything to you. Don't worry, just keep chaining more methods.
 
 #### Example
@@ -214,7 +214,7 @@ You can optionally create a table with a PK + SK or Sort Key. When you are creat
 
 You can filter on just the hash, leaving off the range, and then use filter to whittle it down.
 
-- returns a `mocoQuery` obj with internal state thsat has updated
+- returns a `mocoQuery` obj with internal state ready to be extracted
 - Chain All the thangs
 
 #### Example
@@ -225,9 +225,10 @@ const moco = mocoQuery('MyTable').filter()
 
 ## limit
 
-`mocoQuery.limit()`
-- returns a `mocoQuery` obj with internal state thsat has updated
-- Chain All the thangs
+`mocoQuery.limit: (n:number) => mocoQuery`
+
+- returns a `mocoQuery` obj with internal state that will stop the results set at a size of `n`
+- You are still, still, able to connect more chains
 
 #### Example
 
@@ -237,44 +238,60 @@ const moco = mocoQuery('MyTable').limit()
 
 ## projectionExpression
 
-`mocoQuery.projectionExpression()`
-- returns a `mocoQuery` obj with internal state thsat has updated
-- Chain All the thangs
+`mocoQuery.projectionExpression: (projectionExpr: string[])=>mocoQuery`
+- Allows you to set Attribute Names that you want coming back in the response.
+- Keep in mind that a dot notation is used like `Attr1.attrA` in order to grab nested attributes.
+- Returns a `mocoQuery` obj with internal state ready to be extracted
+- Chain Chain Chain of hopefully not fools - its just a Monad - said Aretha (almost)
 
 #### Example
 
 ```js
-const moco = mocoQuery('MyTable').projectionExpression()
+const queryParam = mocoQuery('myTable')
+                             .projectionExpression('Attr1','Attr2.subGroup1','Attr3')
+                             .where(['Year', 'BETWEEN', [1999,2019]])
+                             .where(['AND',['Author', 'begins_with','Eric'])
+                             .extract()
+
 ```
 
 ## usingIndex
 
-`mocoQuery.usingIndex()`
-- returns a `mocoQuery` obj with internal state thsat has updated
-- Chain All the thangs
+`mocoQuery.usingIndex: (index:string) => mocoQuery`
+
+- Sometimes you might need to use a Global Secondary Index or a Local Secondary Index
+- If you know the name of the index then provide it to this methiod
+- Returns a `mocoQuery` obj with internal state ready to be extracted
+- Since we are still in getting back a `mocoQuery`, we are still chainable.
 
 #### Example
 
 ```js
-const moco = mocoQuery('MyTable').usingIndex()
+const moco = mocoQuery('MyTable').usingIndex('url').where(['uri','=','/'])
 ```
 
 ## returnConsumedCapacity
 
-`mocoQuery.returnConsumedCapacity()`
-- returns a `mocoQuery` obj with internal state thsat has updated
-- Chain All the thangs
+`mocoQuery.returnConsumedCapacity: (input: 'INDEXES' | 'TOTAL' | 'NONE') => mocoQuery`
+
+- Depending on how you might have setup your Dynamo Table, you might have run into through put issues. (AKA. You asked for a query to scan your whole table) - or maybe you have just asked easy questions, but a lot of them all very recently, you may be coming into rate limiting based on how you setup the table - with providsioned throughput etc.
+- This method sets the query to ask for information (or not if using 'NONE') on how much the request used up of your provisioned capacity.
+- Returns a `mocoQuery` obj with internal state ready to be extracted
+- Keep On Chaining
 
 #### Example
 
 ```js
-const moco = mocoQuery('MyTable').returnConsumedCapacity()
+const moco = mocoQuery('MyTable').returnConsumedCapacity('TOTAL')
 ```
 
 ## select
 
 `mocoQuery.select()`
-- returns a `mocoQuery` obj with internal state thsat has updated
+- Dynamo Does not have a Select clause like SQL - but in the same spirit as SQL sometimes you want everything back, sometimes know what you want, sometimes you want a `COUNT` 
+- This method brings some SQL familiarity to Dynamo for this part.
+- If list the Attributes you want, it will go ahead and fill those in with the projectionExpression - that happens automatic.
+- Returns a `mocoQuery` obj with internal state ready to be extracted
 - Chain All the thangs
 
 #### Example
@@ -286,7 +303,7 @@ const moco = mocoQuery('MyTable').select()
 ## startKey
 
 `mocoQuery.startKey()`
-- returns a `mocoQuery` obj with internal state thsat has updated
+- returns a `mocoQuery` obj with internal state ready to be extracted
 - Chain All the thangs
 
 #### Example
@@ -298,7 +315,7 @@ const moco = mocoQuery('MyTable').startKey()
 ## where
 
 `mocoQuery.where()`
-- returns a `mocoQuery` obj with internal state thsat has updated
+- returns a `mocoQuery` obj with internal state ready to be extracted
 - Chain All the thangs
 
 #### Example
