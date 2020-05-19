@@ -204,23 +204,23 @@ const moco = mocoQuery('MyTable').filterExpression('MyAttribute > :attr AND Othe
 - `mocoQuery.filter: ( input: [Attr:string, oper:string, Val:js | [loVal:js,hiVal:js] as MocoPredicateClause ] ) => mocoQuery`
 - `mocoQuery.filter: ( ['AND' | 'OR', MocoPredicateClause] ) => mocoQuery`
 
-This is the heart of getting some data back quickly. 
-If you can filter your data to just a set of keys that are close to what you want, then you can use filter to whittle it down to the exact match.
+With the same function signature as the speedier `.where()` method, the filter is a similar type of function that can exclude data based on the criteria you give it. But Filter is the ultimate utility function to help you get to just the data you want. Filter is a post-processing function, meaning that Dynamo applies filter criteria first to reduce the potential dataset size, and then applies to the filter method criteria to get just the data you want.
 
-Filter works on you Tables Keys that are setup when you create the table.
-You have to create a table with a PK (partition key - not Primary Key in case you were thinking that - explanation to follow), just think of a regular JS object - it has a key for every value.
-
-You can optionally create a table with a PK + SK or Sort Key. When you are creating the table these are often called the HASH key(PK) and RANGE key (SK).
-
-You can filter on just the hash, leaving off the range, and then use filter to whittle it down.
-
-- returns a `mocoQuery` obj with internal state ready to be extracted
-- Chain All the thangs
+- input (3 modes) 
+   - a BYO Context string (more on that in a second) 
+   - an array with [ AtrinbuteNameString, OperationTypeString, and a JS value ,or JS Value Tuple (for the BETWEEN) operator - let's call this whole 3 arg array - a `MocoPredicateClause`
+   - an array with 2 args, 1: a linkerWordString, 2: MocoPredicateClause
+- If you use the "no guard", "BYOC" string, then "bring your own context" means that you will need to coordinate your filter expression with - type-annotate attribute values, inlcude your own linker WORD if needed, and stay away from the reserved words.
+- returns mocoQuery
+- The Chain is unbroken
 
 #### Example
 
 ```js
-const moco = mocoQuery('MyTable').filter()
+const moco = mocoQuery('MyTable')
+                      .filter(['Year','>',1999])
+                      .filter(['AND',['Month','>',12]])
+                      .filter(['AND', ['Day','>',25]])
 ```
 
 ## limit
@@ -304,6 +304,7 @@ const moco = mocoQuery('MyTable').select()
 
 `mocoQuery.startKey: (lastKeyEvaluated:Key) => mocoQuery`
 - Say you choose to limit some potentially giant response, you limit it to 100, the response will include a key of  `LastKeyEvaluated` and that is a Key that you can plugin here to page through results.
+- internally there is only room for one StartKey so if you call it again it will replace the old value withe new one coming in.
 - returns a `mocoQuery` obj with internal state ready to be extracted
 - A chain of monads is never broken, unless of course you fold or extract.
 
@@ -315,12 +316,26 @@ const qparam = mocoQuery('MyTable')
                         .filterExpression('someCrazyAttr <= :val')
 const resPage1 = await db.query(qparam.extract())
 const resPage2 = await db.query(qparam.startKey(resPage1.LastKeyEvaluated).extract())
-const resPage2 = await db.query(qparam.startKey(resPage2.LastKeyEvaluated).extract())
+const resPage3 = await db.query(qparam.startKey(resPage2.LastKeyEvaluated).extract())
 ```
 
 ## where
 
-`mocoQuery.where()`
+- `mocoQuery.where: ( input: string ) => mocoQuery`
+- `mocoQuery.where: ( input: [Attr:string, oper:string, Val:js | [loVal:js,hiVal:js] as MocoPredicateClause ] ) => mocoQuery`
+- `mocoQuery.where: ( ['AND' | 'OR', MocoPredicateClause] ) => mocoQuery`
+
+This is the heart of getting some data back quickly. Again drawing inspiration on SQL syntax, a where clause is more of a synthesized concept for Dynamo - as it does not have a regular `where` clause.
+
+If you can filter your data to just a set of keys that are close to what you want, then you can use filter to whittle it down to the exact match.
+
+Filter works on you Tables Keys that are setup when you create the table.
+You have to create a table with a PK (partition key - not Primary Key in case you were thinking that - explanation to follow), just think of a regular JS object - it has a key for every value.
+
+You can optionally create a table with a PK + SK or Sort Key. When you are creating the table these are often called the HASH key(PK) and RANGE key (SK).
+
+You can filter on just the hash, leaving off the range, and then use filter to whittle it down.
+
 - returns a `mocoQuery` obj with internal state ready to be extracted
 - Chain All the thangs
 
