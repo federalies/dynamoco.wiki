@@ -20,19 +20,27 @@ Topic/Method listed alphabetically starting with item 3
 12. [usingIndex](#usingIndex)
 17. [where](#where)
 
-
 ## Overview
-mocoQuery is a funciton that first takes a string for a table name, and then it returns new mocoQuery objects that allows users to chain together multiple method calls - in a fluent style API expression. Each method called, adds information to an internal state that is managed for the user, until the time of `.extract()`. Most methods only add to the state; there is no way to remove specific change set, however you can clear out state and start over. 
 
-The goal is to guide the calls of the user to compose an easy and always valid `QueryRequestInput` object. The user can hopefully manage it more easily method by method, key by key, as opposed to composing a JSON object that has plenty of invalid states.
+`mocoQuery` is a funciton that, first, takes a table name string, and then it almost always returns a new mocoQuery object that allows users to chain together multiple method calls - in a fluent style API expression. 
+
+Each method called, adds information to an internal state that is managed for the user, until the time of `.extract()` (The only method that does not return a `mocoQuery`). Most methods only add to the state, and there is no way to remove a specific change set. However, you can clear out parts of the internal state and build it up again. 
+
+The goal of `mocoQuery` is to guide the calls of the user to easily compose an always valid `QueryRequestInput` object. Using the fluent API, users can hopefully manage the internal state, in concrete, sensible steps, method by method, as opposed to composing a JSON object that has plenty of invalid states.
 
 As an example of invalid state, users can query Dynamo DB, return keys in ascending or descending order. And hopefully, obviously, not both at the same time. This example leads us to some principles of how mocoQuery works.
 
-If you call conflicting methods, there are no errors, it is a simple last method called wins. And as a rule, `mocoQuery` attempts to always add in new information to the internal state. However, there are some methods that just assume you know what you are doing, but also find some part or aspect of `mocoQuery` useful. As another rule of thumb of the method name is long, (corresponding to some direct `DynamoQueryRequestInput` key)
+If you call conflicting methods, there are no errors, it is a simple "last method called wins". And as a rule, `mocoQuery` attempts to always add in new information to the internal state. However, there are some methods that just assume you know what you are doing. As another rule of thumb, long method names (corresponding to direct to `DynamoQueryRequestInput` key) are the methods that clear out state allowing you to start again.
 
-`mocoQuery` does not return Error, but just incorporates new information as its given - where there is a last method wins philosophy. This can often be a design decision, however the goal of this project is simplicity, and to add visual guide rails to the query to make invalid queries impossible.
+`mocoQuery` does not return Error, but incorporates new information as its given (using the "last method wins" philosophy). This can often be a poor design decision, however the goal of this project is simplicity, and to add developer experience guide rails when composing query objects, all for the end goal of making invalid queries impossible.
 
-You can stack filters (or predicates), and the syntax permits you to omit the linking word in order to get started, but as you will see later 'getting started' is akin to forgeting whatever was already in the internal state, in order to start anew. Regarding filter and where clauses, to add a second clause, you would include a link type for that new clause/predicate, and follow the similiar pattern. Again for `.filter()` & `.where()`, failing to give a linking word assumes you want to overwrite any prior data.
+You can stack filters (or predicates), using linking words like 'OR' + 'AND'.  And of course can be omitted for the initial clause.
+
+As a reminder not giving a linking word, assumes the input is an intial input - which is akin to forgetting whatever was already in the internal state, in order to start anew. 
+
+Regarding filter and where clauses, to add a second clause, you would include a link type for that new clause/predicate, and follow the similiar pattern. 
+
+Again for `.filter()` & `.where()`, failing to give a linking word assumes you want to overwrite any prior data.
 
 As an example, a typical query might look like this:
 
