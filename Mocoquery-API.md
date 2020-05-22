@@ -141,8 +141,9 @@ const moco3 = mocoQuery('myTable').select('*').consistentRead(false).descending(
 `mocoQuery.expressionAttributeValues: (input: {[Attribute: string]: validJsDynamoTypes}) => mocoQuery` 
 
 - When you use a `.filter()` or `.where()` methods, you indirectly fill out the the expressionAttributeValues - which holds a dictionary of `{[placeholder : string] : {'type': value}}` for example `{':attr1':{'S':'myStringFilterValue'}}`
-- since a few methods ( liek the `.where()` method) allow you to "take off the training wheels", this methof allows you coordinate needed changes in a continued DIY manner.
+- since a few methods ( like the `.where()` method) allow you to "take off the training wheels", this method allows you coordinate needed changes in a continued DIY manner.
 - this method is not usually called unless you chose to take off the guide rails.
+- There is not currently a way to clear out this element
 - input is a normal JS object - the method handles all the type annotations for you based on the input - key:value. where the key is left alone and the value type drives a type prefix.
 - returns a `mocoQuery` object with internal state changed
 - Still chainable
@@ -160,10 +161,12 @@ const moco3 = mocoQuery('myTable').expressionAttributeValues({placeholder1: 1000
 
 `mocoQuery.expressionAttributeNames: (input: {[key: string]: string }) => mocoQuery`
 
-- When you are filtering out data via KeySchema/Index/ or with the post-filtering, a string expression is submitted to Dyanmo behind the scenes, but there are a plethora of reserved words (573 exactly). So if you have a data field called 'Year', 'Date', 'Url', 'Uuid' etc, you will need to remember to substitue the reserved word for a placeholder string and put the Attrinute name in the ExpressionAttrinbuteNames dict.
+- When you are filtering out data via KeySchema/Index/ or with the post-filtering, a string expression is submitted to Dyanmo behind the scenes, but there are a plethora of reserved words (573 exactly). 
+So if you have a data field called 'Year', 'Date', 'Url', 'Uuid' etc, you will need to remember to substitute the reserved word for a placeholder string and put the Attribute name in the ExpressionAttrinbuteNames dict.
 - Lucky for you this behaviour is automatic if you just use the regular filter and where methods.
 - Not usually called directly
 - input a normal JS object string mapping to string {string : string}
+- There is not currently a way to clear out this element
 - the key for the values should be prefixed with a `#` for a name placeholder
 - returns a `mocoQuery` obj with internal state ready to be extracted
 - Still a Monad. If that does not mean anything to you. Don't worry, just keep chaining more methods.
