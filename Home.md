@@ -4,6 +4,11 @@
 
 - [Documentation](https://github.com/federalies/dynamoco/wiki/Documentation)
 
+## Winter Is Coming???
+Really?? 
+Q: Why would some meme laden Game of Thrones Phrase be out in such prominent display?
+A: It serves as my (and possibly your) daily reminder that if you do not own/house your data then you remain gravelling at the feet of your overlords. There will be a day when you are at odds with your overlord, and on that day it will be too late. The best time to prepare was two years ago, the next best time is today. The Coming Digital Winter will be cold. 
+
 ## What's with the name?
 
 MoCo is short for `modus components` an upcoming lib from the `Federalies`. 
