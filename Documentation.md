@@ -15,9 +15,15 @@
 
 ### Guide
 
+Dynamoco is for JS/TS users who:
+
+- Want to use Promises
+- Want to a simple experience moving data in and out of AWS-DyamoDB
+- Some of the simplicity comes from a unified interface, and some of it comes from MocoQuery
 
 ### Goals
 
+Dynamoco aims to wrap the regular DynamoDB connection and provide an easy button for getting data into and out of DynamoDB
 
 ### API Ref
 
