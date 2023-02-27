@@ -13,7 +13,7 @@
 
 ## Overview
 
-Dynamoco is a gentle wrapper around the DynamoDB request and response lifestyle. Simply initialize `dynamoco` with a regular Dynamo client connection object. From there, a set of simplified methods are available for `dynamoco` uers that both simplify input and output.
+Dynamoco is a gentle wrapper around the DynamoDB request and response life cycle. Simply initialize `dynamoco` with a regular Dynamo client connection object. From there, a set of simplified methods are available for `dynamoco` uers that both simplify input and output.
 
 ## getItem
 
